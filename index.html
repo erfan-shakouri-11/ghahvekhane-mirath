@@ -575,14 +575,29 @@
         font-size: 10px;
       }
 
-      /* Slideshow behind the logo and title */
+      /* =====================================
+   COMPLETE RESPONSIVE STYLES
+===================================== */
+
+      /* General safety */
+      html,
+      body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+
+      img {
+        max-width: 100%;
+      }
+
+      /* HERO */
       .hero {
         position: relative;
         isolation: isolate;
         overflow: hidden;
       }
 
-      /* Photo slideshow layer */
       .hero-slideshow {
         position: absolute;
         inset: 0;
@@ -597,7 +612,7 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: center;
+        object-position: center center;
         opacity: 0;
         transition: opacity 1.5s ease-in-out;
         filter: brightness(0.65);
@@ -607,45 +622,148 @@
         opacity: 0.25;
       }
 
-      /* Keep logo and all header contents above photos */
-      .hero > :not(.hero-slideshow) {
+      .hero-inner {
         position: relative;
         z-index: 2;
       }
 
-      /* MOBILE */
+      /* TABLET */
+      @media (max-width: 992px) {
+        .container {
+          padding-left: 15px;
+          padding-right: 15px;
+        }
 
-      @media (max-width: 760px) {
+        .hero {
+          padding: 35px 18px 55px;
+        }
+
         .products {
-          grid-template-columns: 1fr;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 12px;
         }
 
         .product {
-          grid-template-columns: 115px minmax(0, 1fr);
+          grid-template-columns: 105px minmax(0, 1fr);
+        }
+
+        .product-info {
+          padding: 10px;
         }
 
         .footer-inner {
-          grid-template-columns: 1fr 1fr;
+          gap: 20px;
         }
+      }
 
-        .footer-inner > div:first-child {
-          grid-column: 1 / -1;
+      /* MOBILE */
+      @media (max-width: 700px) {
+        /* Header */
+        .hero {
+          padding: 30px 15px 45px;
         }
 
         .hero::before,
         .hero::after {
           width: 45px;
+          opacity: 0.12;
         }
-      }
 
-      @media (max-width: 420px) {
+        .logo-box {
+          width: 90px;
+          height: 90px;
+        }
+
+        .hero h1 {
+          font-size: clamp(38px, 9vw, 52px);
+        }
+
+        .hero-subtitle {
+          font-size: 14px;
+        }
+
+        .eyebrow {
+          font-size: 10px;
+          letter-spacing: 2px;
+        }
+
+        .ornament {
+          margin: 14px auto;
+        }
+
+        .ornament::before,
+        .ornament::after {
+          width: 55px;
+        }
+
+        .intro {
+          font-size: 12px;
+          line-height: 2.1;
+          padding: 0 5px;
+        }
+
+        /* Main container */
         .container {
-          padding-left: 12px;
-          padding-right: 12px;
+          margin-top: -20px;
+          padding: 0 12px 30px;
+        }
+
+        /* Search */
+        .toolbar {
+          padding: 12px;
+          border-radius: 12px;
+        }
+
+        .search-box input {
+          padding: 12px 14px;
+          font-size: 13px;
+        }
+
+        /* Category navigation */
+        .category-nav {
+          gap: 8px;
+          margin: 15px 0 22px;
+          padding: 5px 0 12px;
+          overflow-x: auto;
+          overflow-y: hidden;
+          white-space: nowrap;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: none;
+        }
+
+        .category-nav::-webkit-scrollbar {
+          display: none;
+        }
+
+        .category-btn {
+          flex: 0 0 auto;
+          padding: 9px 15px;
+          font-size: 11px;
+        }
+
+        /* Section headings */
+        .section-head {
+          gap: 8px;
+          margin: 25px 2px 14px;
+          flex-wrap: wrap;
+        }
+
+        .section-head h2 {
+          font-size: 25px;
+        }
+
+        .section-head small {
+          font-size: 10px;
+        }
+
+        /* Products: one column */
+        .products {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 12px;
         }
 
         .product {
-          grid-template-columns: 100px minmax(0, 1fr);
+          grid-template-columns: 110px minmax(0, 1fr);
           min-height: 125px;
         }
 
@@ -654,138 +772,144 @@
         }
 
         .product-info {
-          padding: 10px;
+          padding: 10px 12px;
         }
 
         .product h3 {
           font-size: 13px;
+          line-height: 1.8;
         }
 
         .price {
           font-size: 11px;
         }
 
+        .description {
+          font-size: 10px;
+          line-height: 1.9;
+        }
+
+        .detail-label {
+          font-size: 10px;
+        }
+
+        .option-row {
+          font-size: 10px;
+          padding: 5px 7px;
+        }
+
+        .option-row strong {
+          font-size: 10px;
+        }
+
+        .badge {
+          font-size: 9px;
+        }
+
+        /* Note */
+        .note {
+          padding: 12px;
+          font-size: 10px;
+        }
+
+        /* Footer */
+        .footer {
+          padding: 30px 18px 20px;
+        }
+
         .footer-inner {
           grid-template-columns: 1fr;
+          gap: 22px;
+          text-align: center;
         }
 
-        .footer-inner > div:first-child {
-          grid-column: auto;
-        }
-      }
-
-      /* =========================
-   RESPONSIVE HERO SLIDESHOW
-========================= */
-
-      /* Tablet */
-      @media screen and (max-width: 992px) {
-        .hero {
-          position: relative;
-          overflow: hidden;
-          min-height: 480px;
+        .footer h3 {
+          font-size: 22px;
         }
 
-        .hero-slideshow {
-          position: absolute;
-          inset: 0;
-          width: 100%;
-          height: 100%;
+        .footer p,
+        .footer a {
+          font-size: 11px;
+          overflow-wrap: anywhere;
         }
 
-        .hero-slideshow img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          object-position: center center;
-        }
-      }
-
-      /* Mobile */
-      @media screen and (max-width: 600px) {
-        .hero {
-          position: relative;
-          overflow: hidden;
-          min-height: 460px;
-          padding: 45px 15px;
-        }
-
-        .hero-slideshow {
-          position: absolute;
-          inset: 0;
-          width: 100%;
-          height: 100%;
-        }
-
-        .hero-slideshow img {
-          position: absolute;
-          inset: 0;
-
-          width: 100%;
-          height: 100%;
-
-          object-fit: cover;
-          object-position: center center;
-
-          filter: brightness(0.65);
-        }
-
-        .hero-slideshow img.active {
-          opacity: 0.25;
-        }
-
-        /* Keep header content above slideshow */
-        .hero > :not(.hero-slideshow) {
-          position: relative;
-          z-index: 2;
-        }
-
-        /* Logo */
-        .logo-box {
-          max-width: 90px;
-          max-height: 90px;
-        }
-
-        /* Main title */
-        .hero h1 {
-          font-size: clamp(2rem, 9vw, 3rem);
-        }
-
-        /* Subtitle */
-        .hero-subtitle {
-          font-size: 0.95rem;
-        }
-
-        /* Intro text */
-        .intro {
-          font-size: 0.85rem;
+        .footer-bottom {
+          font-size: 9px;
           line-height: 2;
-          padding: 0 8px;
         }
       }
 
-      /* Small Mobile */
-      @media screen and (max-width: 380px) {
+      /* SMALL MOBILE */
+      @media (max-width: 380px) {
         .hero {
-          min-height: 430px;
-          padding: 35px 12px;
+          padding: 25px 12px 38px;
         }
 
         .logo-box {
-          max-width: 80px;
-          max-height: 80px;
+          width: 80px;
+          height: 80px;
         }
 
         .hero h1 {
-          font-size: 2rem;
-        }
-
-        .hero-subtitle {
-          font-size: 0.85rem;
+          font-size: 36px;
         }
 
         .intro {
-          font-size: 0.8rem;
+          font-size: 11px;
+        }
+
+        .container {
+          padding-left: 10px;
+          padding-right: 10px;
+        }
+
+        .product {
+          grid-template-columns: 95px minmax(0, 1fr);
+        }
+
+        .product-info {
+          padding: 8px;
+        }
+
+        .product h3 {
+          font-size: 12px;
+        }
+
+        .price {
+          font-size: 10px;
+        }
+
+        .option-row {
+          gap: 5px;
+          font-size: 9px;
+        }
+
+        .option-row strong {
+          font-size: 9px;
+        }
+
+        .section-head h2 {
+          font-size: 23px;
+        }
+      }
+
+      /* VERY SMALL MOBILE */
+      @media (max-width: 320px) {
+        .product {
+          grid-template-columns: 85px minmax(0, 1fr);
+        }
+
+        .product-info {
+          padding: 7px;
+        }
+
+        .product-title-row {
+          flex-wrap: wrap;
+          gap: 3px;
+        }
+
+        .hero h1 {
+          font-size: 33px;
         }
       }
     </style>
@@ -829,10 +953,8 @@
         </div>
 
         <p class="intro">
-          اینجا در میراث، عطر چای و قهوه با حال‌وهوای خاطره‌انگیز قهوه‌خانه‌های
-          قدیمی گره خورده است. فضایی برای لحظه‌ای آرامش، دورهمی‌های دوستانه و
-          تجربه طعم‌هایی که خاطره می‌شوند. در میراث، اصالت فقط یک نام نیست؛ بخشی
-          از هر لحظه حضور شماست.
+          در میراث، عطر چای و قهوه با اصالت قهوه‌خانه‌های قدیمی همراه شده تا
+          فضایی برای آرامش، دورهمی و تجربه طعم‌های خاطره‌انگیز خلق شود.
         </p>
       </div>
     </header>
@@ -1000,8 +1122,8 @@
           price: "۱۸۰٬۰۰۰",
 
           tobaccoOptions: [
-            { name: "فقط فاخر", price: "۱۸۰٬۰۰۰" },
-            { name: "فقط نخل", price: "۱۸۰٬۰۰۰" },
+            { name: "فاخر", price: "۱۸۰٬۰۰۰" },
+            { name: "نخل", price: "۱۸۰٬۰۰۰" },
             { name: "ترکیب نخل و فاخر", price: "۲۰۰٬۰۰۰" },
           ],
 
@@ -1175,6 +1297,20 @@
 
         {
           category: "arabic",
+          name: "عربی دوسیب",
+          price: "۴۰۰٬۰۰۰",
+
+          tobaccoOptions: [
+            { name: "نخل", price: "۴۰۰٬۰۰۰" },
+            { name: "فاخر", price: "۴۰۰٬۰۰۰" },
+          ],
+
+          desc: "",
+          image: "assets/arabic-do-seeb.jpg",
+        },
+
+        {
+          category: "arabic",
           name: "عربی پرتقال خامه",
           price: "۴۰۰٬۰۰۰",
           desc: "",
@@ -1187,20 +1323,6 @@
           price: "۴۰۰٬۰۰۰",
           desc: "",
           image: "assets/arabic-seeb-yakh.jpg",
-        },
-
-        {
-          category: "arabic",
-          name: "عربی دوسیب",
-          price: "۴۰۰٬۰۰۰",
-
-          tobaccoOptions: [
-            { name: "فقط نخل", price: "۴۰۰٬۰۰۰" },
-            { name: "فقط فاخر", price: "۴۰۰٬۰۰۰" },
-          ],
-
-          desc: "",
-          image: "assets/arabic-do-seeb.jpg",
         },
 
         {
@@ -1225,9 +1347,9 @@
           category: "breakfast",
           name: "املت",
 
-          price: "۱۵۰٬۰۰۰",
+          price: "۱۸۰٬۰۰۰",
 
-          onePersonPrice: "۱۵۰٬۰۰۰",
+          onePersonPrice: "۱۸۰٬۰۰۰",
           twoPersonPrice: "۱۵۰٬۰۰۰",
 
           sideDish: "لیموترش / پیاز / ترشی",
@@ -1240,12 +1362,12 @@
           category: "breakfast",
           name: "نیمرو",
 
-          price: "۱۵۰٬۰۰۰",
+          price: "۱۸۰٬۰۰۰",
 
-          onePersonPrice: "۱۵۰٬۰۰۰",
+          onePersonPrice: "۱۸۰٬۰۰۰",
           twoPersonPrice: "۱۵۰٬۰۰۰",
 
-          sideDish: "",
+          sideDish: "لیموترش / پیاز / ترشی",
 
           desc: "",
           image: "assets/nimro.jpg",
@@ -1260,7 +1382,7 @@
           onePersonPrice: "۱۵۰٬۰۰۰",
           twoPersonPrice: "۱۵۰٬۰۰۰",
 
-          sideDish: "",
+          sideDish: "لیموترش / پیاز / ترشی",
 
           desc: "",
           image: "assets/sosis-tokhmemorgh.jpg",
@@ -1275,7 +1397,7 @@
           onePersonPrice: "۱۵۰٬۰۰۰",
           twoPersonPrice: "۱۵۰٬۰۰۰",
 
-          sideDish: "",
+          sideDish: "لیموترش / پیاز / ترشی",
 
           desc: "",
           image: "assets/sosis-omlet.jpg",
@@ -1356,7 +1478,7 @@
         {
           category: "tanagholat",
           name: "کلوچه",
-          price: "۱۵۰٬۰۰۰",
+          price: "۸۰٬۰۰۰",
           desc: "lorem",
           image: "assets/koloche.jpg",
         },
@@ -1372,7 +1494,7 @@
         {
           category: "tanagholat",
           name: "لیموناد",
-          price: "۱۵۰٬۰۰۰",
+          price: "۸۰٬۰۰۰",
           desc: "lorem",
           image: "assets/limonad.jpg",
         },
@@ -1388,7 +1510,7 @@
         {
           category: "tanagholat",
           name: "نوشابه",
-          price: "۱۵۰٬۰۰۰",
+          price: "۸۰٬۰۰۰",
           desc: "lorem",
           image: "assets/noshabeh.jpg",
         },
