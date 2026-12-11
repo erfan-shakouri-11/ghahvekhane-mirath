@@ -1,0 +1,1767 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#102b22" />
+
+    <title>میراث</title>
+
+    <!-- Persian Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Amiri:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --green-dark: #102b22;
+        --green: #183d30;
+        --green-light: #24513e;
+        --gold: #c6a66a;
+        --gold-light: #e1c994;
+        --cream: #f4efdf;
+        --white: #fbf8ef;
+        --text: #25352c;
+        --muted: #7c8175;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--cream);
+        color: var(--text);
+        font-family: "Vazirmatn", sans-serif;
+      }
+
+      button,
+      input {
+        font-family: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      /* TOP PATTERN */
+
+      .top-pattern {
+        height: 9px;
+        background: repeating-linear-gradient(
+          135deg,
+          var(--gold) 0 7px,
+          var(--green-dark) 7px 14px,
+          var(--gold-light) 14px 17px,
+          var(--green-dark) 17px 24px
+        );
+      }
+
+      /* HEADER */
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+        color: var(--cream);
+
+        background-image:
+          linear-gradient(rgba(8, 35, 27, 0.65), rgba(8, 35, 27, 0.78)),
+          url("assets/header-pattern.jpg");
+
+        background-repeat: repeat;
+        background-size: 400px auto;
+        background-position: center center;
+
+        padding: 35px 18px 65px;
+        border-bottom: 4px solid var(--gold);
+      }
+
+      .hero::before,
+      .hero::after {
+        content: "";
+        position: absolute;
+        top: 20px;
+        bottom: 20px;
+        width: 120px;
+        opacity: 0.22;
+
+        background: repeating-linear-gradient(
+          45deg,
+          transparent 0 12px,
+          var(--gold) 12px 14px,
+          transparent 14px 26px
+        );
+      }
+
+      .hero::before {
+        right: 0;
+      }
+
+      .hero::after {
+        left: 0;
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 2;
+        max-width: 950px;
+        margin: auto;
+      }
+
+      /* LOGO */
+
+      .logo-box {
+        width: 105px;
+        height: 105px;
+        margin: 0 auto 15px;
+
+        border: 2px solid var(--gold);
+        border-radius: 50%;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: rgba(255, 255, 255, 0.04);
+
+        box-shadow:
+          0 0 0 7px rgba(198, 166, 106, 0.08),
+          inset 0 0 22px rgba(198, 166, 106, 0.12);
+
+        overflow: hidden;
+      }
+
+      .logo-box img {
+        width: 112%;
+        height: 112%;
+        object-fit: contain;
+      }
+
+      .logo-placeholder {
+        font-family: "Amiri", serif;
+        font-size: 45px;
+        color: var(--gold-light);
+      }
+
+      /* HEADER TEXT */
+
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 4px;
+        color: var(--gold-light);
+        margin-bottom: 5px;
+      }
+
+      .hero h1 {
+        font-family: "Amiri", serif;
+        font-size: clamp(45px, 8vw, 75px);
+        color: #f8f0dd;
+        line-height: 1.3;
+      }
+
+      .hero-subtitle {
+        font-size: 15px;
+        color: #dfd5bd;
+        margin-top: 5px;
+      }
+
+      .ornament {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        color: var(--gold);
+        margin: 18px auto;
+      }
+
+      .ornament::before,
+      .ornament::after {
+        content: "";
+        width: 75px;
+        height: 1px;
+        background: var(--gold);
+      }
+
+      .ornament span {
+        font-family: "Amiri", serif;
+        font-size: 22px;
+      }
+
+      .intro {
+        max-width: 700px;
+        margin: auto;
+        color: #e6ddc9;
+        font-size: 13px;
+        line-height: 2.3;
+      }
+
+      /* MAIN CONTAINER */
+
+      .container {
+        max-width: 1200px;
+        margin: -30px auto 0;
+        padding: 0 18px 40px;
+        position: relative;
+        z-index: 5;
+      }
+
+      /* SEARCH */
+
+      .toolbar {
+        background: var(--white);
+        border: 1px solid rgba(198, 166, 106, 0.4);
+        border-radius: 16px;
+        padding: 16px;
+        box-shadow: 0 15px 40px rgba(10, 30, 22, 0.12);
+      }
+
+      .search-box input {
+        width: 100%;
+        padding: 14px 18px;
+
+        border: 1px solid #ded7c5;
+        border-radius: 10px;
+
+        background: #fffdf7;
+        outline: none;
+
+        font-size: 13px;
+        color: var(--text);
+      }
+
+      .search-box input:focus {
+        border-color: var(--gold);
+      }
+
+      .search-box input::placeholder {
+        color: #99998e;
+      }
+
+      /* CATEGORY BUTTONS */
+
+      .category-nav {
+        display: flex;
+        gap: 9px;
+        overflow-x: auto;
+
+        padding: 5px 0 12px;
+        margin: 20px 0 25px;
+
+        scrollbar-width: thin;
+      }
+
+      .category-btn {
+        white-space: nowrap;
+
+        border: 1px solid #d9cfb9;
+        background: #f9f5e9;
+        color: #415348;
+
+        border-radius: 30px;
+        padding: 10px 19px;
+
+        font-size: 12px;
+        transition: 0.25s;
+      }
+
+      .category-btn:hover,
+      .category-btn.active {
+        background: var(--green);
+        border-color: var(--green);
+        color: #fff4dc;
+      }
+
+      /* SECTION TITLE */
+
+      .section-head {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        margin: 32px 2px 17px;
+      }
+
+      .section-head::after {
+        content: "";
+        height: 1px;
+        flex: 1;
+
+        background: linear-gradient(to left, var(--gold), transparent);
+      }
+
+      .section-head h2 {
+        font-family: "Amiri", serif;
+        font-size: 30px;
+        color: var(--green);
+        font-weight: 700;
+      }
+
+      .section-head small {
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      /* PRODUCTS */
+
+      .products {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .product {
+        display: grid;
+        grid-template-columns: 125px minmax(0, 1fr);
+
+        min-height: 140px;
+
+        background: var(--white);
+        border: 1px solid rgba(198, 166, 106, 0.35);
+        border-radius: 14px;
+
+        overflow: hidden;
+
+        box-shadow: 0 5px 18px rgba(25, 45, 33, 0.05);
+        transition: 0.25s;
+      }
+
+      .product:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 26px rgba(25, 45, 33, 0.12);
+      }
+
+      /* PRODUCT IMAGE */
+
+      .product-photo {
+        position: relative;
+        min-height: 140px;
+
+        background: linear-gradient(145deg, #e5ddc6, #c8bea2);
+
+        overflow: hidden;
+      }
+
+      .product-photo img {
+        width: 100%;
+        height: 100%;
+
+        position: absolute;
+        inset: 0;
+
+        object-fit: cover;
+        display: block;
+      }
+
+      .photo-placeholder {
+        position: absolute;
+        inset: 0;
+
+        display: grid;
+        place-items: center;
+
+        text-align: center;
+        color: #667563;
+        font-size: 10px;
+        line-height: 2;
+
+        background:
+          radial-gradient(circle at 50% 42%, transparent 34%),
+          repeating-linear-gradient(45deg, transparent 5px 10px);
+      }
+
+      .photo-placeholder b {
+        display: block;
+        font-family: "Amiri", serif;
+        font-size: 24px;
+        color: #45614d;
+      }
+
+      /* PRODUCT INFO */
+
+      .product-info {
+        padding: 13px;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+        min-width: 0;
+      }
+
+      .product-title-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .product h3 {
+        font-size: 14px;
+        color: var(--green);
+        font-weight: 700;
+      }
+
+      .price {
+        color: #9a7135;
+        font-size: 12px;
+        white-space: nowrap;
+        font-weight: 700;
+      }
+
+      .description {
+        font-size: 11px;
+        color: #777d70;
+        line-height: 2;
+        margin-top: 7px;
+      }
+
+      /* PRODUCT TAG */
+
+      .badge {
+        align-self: flex-start;
+
+        margin-top: 8px;
+        padding: 3px 10px;
+
+        border-radius: 20px;
+
+        background: #e9efdf;
+        color: #526b4c;
+
+        font-size: 10px;
+      }
+
+      /* DETAIL LABEL */
+
+      .detail-label {
+        display: block;
+        margin-top: 9px;
+
+        color: var(--green);
+        font-size: 10px;
+        font-weight: 800;
+      }
+
+      /* PRICE OPTIONS */
+
+      .option-list {
+        display: grid;
+        gap: 5px;
+        margin-top: 5px;
+      }
+
+      .option-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+
+        padding: 5px 8px;
+
+        border-radius: 7px;
+        background: #f2eddf;
+
+        color: #586354;
+        font-size: 10px;
+      }
+
+      .option-row strong {
+        color: #9a7135;
+        white-space: nowrap;
+        font-size: 10px;
+      }
+
+      /* BREAKFAST SIDE DISH */
+
+      .side-dish {
+        margin-top: 5px;
+        color: #777d70;
+        font-size: 10px;
+        line-height: 2;
+      }
+
+      /* EMPTY SEARCH */
+
+      .empty {
+        display: none;
+        text-align: center;
+        padding: 35px;
+
+        background: var(--white);
+        border-radius: 14px;
+
+        color: var(--muted);
+      }
+
+      /* NOTE */
+
+      .note {
+        margin-top: 30px;
+        padding: 14px 18px;
+
+        border-right: 3px solid var(--gold);
+        background: rgba(255, 255, 255, 0.48);
+
+        font-size: 11px;
+        line-height: 2.2;
+        color: #77796e;
+      }
+
+      /* FOOTER */
+
+      .footer {
+        margin-top: 40px;
+
+        background: linear-gradient(135deg, #0e281f, #1c4232);
+
+        color: #eee5d2;
+
+        border-top: 4px solid var(--gold);
+        padding: 40px 20px 25px;
+      }
+
+      .footer-inner {
+        max-width: 1100px;
+        margin: auto;
+
+        display: grid;
+        grid-template-columns: 1.1fr 1fr 1fr;
+        gap: 30px;
+      }
+
+      .footer h3 {
+        font-family: "Amiri", serif;
+        font-size: 24px;
+        color: var(--gold-light);
+        margin-bottom: 13px;
+      }
+
+      .footer p,
+      .footer a {
+        font-size: 12px;
+        color: #e0d8c6;
+        line-height: 2.4;
+        text-decoration: none;
+      }
+
+      .footer a:hover {
+        color: var(--gold-light);
+      }
+
+      .footer-logo {
+        font-family: "Amiri", serif;
+        font-size: 40px;
+        color: #f6edda;
+      }
+
+      .footer-bottom {
+        max-width: 1100px;
+        margin: 25px auto 0;
+        padding-top: 15px;
+
+        border-top: 1px solid rgba(198, 166, 106, 0.25);
+
+        text-align: center;
+        color: #b9b7a8;
+        font-size: 10px;
+      }
+
+      /* Slideshow behind the logo and title */
+      .hero {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+      }
+
+      /* Photo slideshow layer */
+      .hero-slideshow {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .hero-slideshow img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        opacity: 0;
+        transition: opacity 1.5s ease-in-out;
+        filter: brightness(0.65);
+      }
+
+      .hero-slideshow img.active {
+        opacity: 0.25;
+      }
+
+      /* Keep logo and all header contents above photos */
+      .hero > :not(.hero-slideshow) {
+        position: relative;
+        z-index: 2;
+      }
+
+      /* MOBILE */
+
+      @media (max-width: 760px) {
+        .products {
+          grid-template-columns: 1fr;
+        }
+
+        .product {
+          grid-template-columns: 115px minmax(0, 1fr);
+        }
+
+        .footer-inner {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .footer-inner > div:first-child {
+          grid-column: 1 / -1;
+        }
+
+        .hero::before,
+        .hero::after {
+          width: 45px;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .container {
+          padding-left: 12px;
+          padding-right: 12px;
+        }
+
+        .product {
+          grid-template-columns: 100px minmax(0, 1fr);
+          min-height: 125px;
+        }
+
+        .product-photo {
+          min-height: 125px;
+        }
+
+        .product-info {
+          padding: 10px;
+        }
+
+        .product h3 {
+          font-size: 13px;
+        }
+
+        .price {
+          font-size: 11px;
+        }
+
+        .footer-inner {
+          grid-template-columns: 1fr;
+        }
+
+        .footer-inner > div:first-child {
+          grid-column: auto;
+        }
+      }
+
+      /* =========================
+   RESPONSIVE HERO SLIDESHOW
+========================= */
+
+      /* Tablet */
+      @media screen and (max-width: 992px) {
+        .hero {
+          position: relative;
+          overflow: hidden;
+          min-height: 480px;
+        }
+
+        .hero-slideshow {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+        }
+
+        .hero-slideshow img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: center center;
+        }
+      }
+
+      /* Mobile */
+      @media screen and (max-width: 600px) {
+        .hero {
+          position: relative;
+          overflow: hidden;
+          min-height: 460px;
+          padding: 45px 15px;
+        }
+
+        .hero-slideshow {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+        }
+
+        .hero-slideshow img {
+          position: absolute;
+          inset: 0;
+
+          width: 100%;
+          height: 100%;
+
+          object-fit: cover;
+          object-position: center center;
+
+          filter: brightness(0.65);
+        }
+
+        .hero-slideshow img.active {
+          opacity: 0.25;
+        }
+
+        /* Keep header content above slideshow */
+        .hero > :not(.hero-slideshow) {
+          position: relative;
+          z-index: 2;
+        }
+
+        /* Logo */
+        .logo-box {
+          max-width: 90px;
+          max-height: 90px;
+        }
+
+        /* Main title */
+        .hero h1 {
+          font-size: clamp(2rem, 9vw, 3rem);
+        }
+
+        /* Subtitle */
+        .hero-subtitle {
+          font-size: 0.95rem;
+        }
+
+        /* Intro text */
+        .intro {
+          font-size: 0.85rem;
+          line-height: 2;
+          padding: 0 8px;
+        }
+      }
+
+      /* Small Mobile */
+      @media screen and (max-width: 380px) {
+        .hero {
+          min-height: 430px;
+          padding: 35px 12px;
+        }
+
+        .logo-box {
+          max-width: 80px;
+          max-height: 80px;
+        }
+
+        .hero h1 {
+          font-size: 2rem;
+        }
+
+        .hero-subtitle {
+          font-size: 0.85rem;
+        }
+
+        .intro {
+          font-size: 0.8rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="top-pattern"></div>
+
+    <!-- HEADER -->
+
+    <header class="hero">
+      <div class="hero-slideshow">
+        <img src="assets/interior-1.webp" class="active" alt="" />
+        <img src="assets/interior-2.webp" alt="" />
+        <img src="assets/interior-3.webp" alt="" />
+        <img src="assets/interior-4.webp" alt="" />
+        <img src="assets/interior-5.webp" alt="" />
+      </div>
+      <div class="hero-inner">
+        <div class="logo-box">
+          <img
+            src="assets/logo.png"
+            alt="لوگوی قهوه خانه میراث"
+            onerror="
+              this.style.display = 'none';
+              this.nextElementSibling.style.display = 'block';
+            "
+          />
+
+          <span class="logo-placeholder" style="display: none"> میراث </span>
+        </div>
+
+        <p class="eyebrow">اصالت • آرامش • دورهمی</p>
+
+        <h1>میراث</h1>
+
+        <p class="hero-subtitle">میراثی از طعم و اصالت</p>
+
+        <div class="ornament">
+          <span>❖</span>
+        </div>
+
+        <p class="intro">
+          اینجا در میراث، عطر چای و قهوه با حال‌وهوای خاطره‌انگیز قهوه‌خانه‌های
+          قدیمی گره خورده است. فضایی برای لحظه‌ای آرامش، دورهمی‌های دوستانه و
+          تجربه طعم‌هایی که خاطره می‌شوند. در میراث، اصالت فقط یک نام نیست؛ بخشی
+          از هر لحظه حضور شماست.
+        </p>
+      </div>
+    </header>
+
+    <!-- MENU CONTENT -->
+
+    <main class="container">
+      <div class="toolbar">
+        <div class="search-box">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="جست‌وجوی نام محصول..."
+          />
+        </div>
+      </div>
+
+      <!-- CATEGORY MENU -->
+
+      <nav class="category-nav">
+        <button class="category-btn active" data-category="all">
+          همه موارد
+        </button>
+
+        <button class="category-btn" data-category="fruit">
+          قلیان‌های میوه‌ای
+        </button>
+
+        <button class="category-btn" data-category="barg">قلیان‌های برگ</button>
+
+        <button class="category-btn" data-category="arabic">
+          قلیان‌های عربی
+        </button>
+
+        <button class="category-btn" data-category="breakfast">صبحانه</button>
+
+        <button class="category-btn" data-category="hot">نوشیدنی گرم</button>
+
+        <button class="category-btn" data-category="cold">نوشیدنی سرد</button>
+
+        <button class="category-btn" data-category="food">
+          غذا و میان‌وعده
+        </button>
+
+        <button class="category-btn" data-category="tanagholat">تنقلات</button>
+      </nav>
+
+      <div id="menuSections"></div>
+
+      <div class="empty" id="emptyState">محصولی با این مشخصات پیدا نشد.</div>
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-logo">میراث</div>
+
+          <p>میراثی از طعم و اصالت</p>
+
+          <p>از همراهی شما سپاسگزاریم</p>
+        </div>
+
+        <div>
+          <h3>راه‌های ارتباطی</h3>
+
+          <p>
+            تلفن:
+
+            <a href="tel:+989120000000"> 02133319533 / 09367398487 </a>
+          </p>
+
+          <p>
+            اینستاگرام:
+
+            <a
+              href="https://instagram.com/ghahvekhane_mirath"
+              target="_blank"
+              rel="noopener"
+            >
+              ghahvekhane_mirath@
+            </a>
+          </p>
+
+          <p>ساعت کاری: هر روز ۷ صبح تا ۲ بامداد</p>
+        </div>
+
+        <div>
+          <h3>نشانی ما</h3>
+
+          <p>
+            تهران، خیابان پیروزی، کنارگذر امام علی، بعد از نیکنام، خیابان شکوری،
+            نبش کوچه صرافی.
+          </p>
+
+          <p>منتظر دیدار شما هستیم.</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        تمامی حقوق این منو متعلق به قهوه‌خانه میراث است.
+      </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+      /* =========================
+                CATEGORIES
+        ========================= */
+
+      const categories = [
+        {
+          id: "fruit",
+          title: "قلیان‌های میوه‌ای",
+        },
+
+        {
+          id: "barg",
+          title: "قلیان‌های برگ",
+        },
+
+        {
+          id: "arabic",
+          title: "قلیان‌های عربی",
+        },
+
+        {
+          id: "breakfast",
+          title: "صبحانه",
+        },
+
+        {
+          id: "hot",
+          title: "نوشیدنی‌های گرم",
+        },
+
+        {
+          id: "cold",
+          title: "نوشیدنی‌های سرد",
+        },
+
+        {
+          id: "food",
+          title: "غذا و میان‌وعده",
+        },
+
+        {
+          id: "tanagholat",
+          title: "تنقلات",
+        },
+      ];
+
+      /* =========================
+                PRODUCTS
+        ========================= */
+
+      const products = [
+        /* FRUIT HOOKAH */
+
+        {
+          category: "fruit",
+          name: "دوسیب",
+          price: "۱۸۰٬۰۰۰",
+
+          tobaccoOptions: [
+            { name: "فقط فاخر", price: "۱۸۰٬۰۰۰" },
+            { name: "فقط نخل", price: "۱۸۰٬۰۰۰" },
+            { name: "ترکیب نخل و فاخر", price: "۲۰۰٬۰۰۰" },
+          ],
+
+          desc: "",
+          image: "assets/do-seeb.png",
+        },
+
+        {
+          category: "fruit",
+          name: "دوسیب نعنا",
+          price: "۱۸۰٬۰۰۰",
+          desc: "",
+          image: "assets/do-seeb-nana.jpg",
+        },
+
+        {
+          category: "fruit",
+          name: "دوسیب آلبالو",
+          price: "۱۸۰٬۰۰۰",
+          desc: "",
+          image: "assets/do-seeb-albaloo.jpg",
+        },
+
+        {
+          category: "fruit",
+          name: "دوسیب شلیل",
+          price: "۱۸۰٬۰۰۰",
+          desc: "",
+          image: "assets/do-seeb-shalil.jpg",
+        },
+
+        {
+          category: "fruit",
+          name: "آلبالو",
+          price: "۱۸۰٬۰۰۰",
+          desc: "",
+          image: "assets/albaloo.jpg",
+        },
+
+        {
+          category: "fruit",
+          name: "انار آلبالو",
+          price: "۱۸۰٬۰۰۰",
+          desc: "",
+          tag: "طعم ویژه",
+          image: "assets/anar-albaloo.jpg",
+        },
+
+        {
+          category: "fruit",
+          name: "آلبالو نعنا",
+          price: "۱۸۰٬۰۰۰",
+          desc: "",
+          image: "assets/albaloo-nana.jpg",
+        },
+
+        {
+          category: "fruit",
+          name: "لیمو نعنا",
+          price: "۱۸۰٬۰۰۰",
+
+          tobaccoOptions: [
+            { name: "لیمو امانی", price: "۱۸۰٬۰۰۰" },
+            { name: "لیموترش", price: "۱۸۰٬۰۰۰" },
+          ],
+
+          desc: "",
+          image: "assets/limo-nana.jpg",
+        },
+
+        {
+          category: "fruit",
+          name: "لیمو فلفل",
+          price: "۱۸۰٬۰۰۰",
+          desc: "",
+          tag: "طعم ویژه",
+          image: "assets/limo-felfel.jpg",
+        },
+
+        {
+          category: "fruit",
+          name: "پرتقال نعنا",
+          price: "۱۸۰٬۰۰۰",
+          desc: "",
+          image: "assets/porteghal-nana.jpg",
+        },
+
+        {
+          category: "fruit",
+          name: "انگور نعنا",
+          price: "۱۸۰٬۰۰۰",
+          desc: "",
+          image: "assets/angor-nana.jpg",
+        },
+
+        {
+          category: "fruit",
+          name: "هندونه نعنا",
+          price: "۱۸۰٬۰۰۰",
+          desc: "",
+          image: "assets/hendone-nana.jpg",
+        },
+
+        {
+          category: "fruit",
+          name: "هلو نعنا",
+          price: "۱۸۰٬۰۰۰",
+          desc: "",
+          image: "assets/hlo-nana.jpg",
+        },
+
+        {
+          category: "fruit",
+          name: "شب های مسکو",
+          price: "۱۸۰٬۰۰۰",
+          desc: "",
+          image: "assets/moskow.jpg",
+        },
+
+        {
+          category: "fruit",
+          name: "شیر قهوه",
+          price: "۱۸۰٬۰۰۰",
+          desc: "",
+          image: "assets/shir-ghave.jpg",
+        },
+
+        {
+          category: "fruit",
+          name: "شیر انبه",
+          price: "۱۸۰٬۰۰۰",
+          desc: "",
+          image: "assets/shir-anbe.jpg",
+        },
+
+        {
+          category: "fruit",
+          name: "آتشین",
+          price: "۱۸۰٬۰۰۰",
+          desc: "فلفل / جز هندی / زنجفیل / دوسیب / لیمو / پرتقال",
+          image: "assets/atashin.jpg",
+        },
+
+        /* BARG HOOKAH */
+
+        {
+          category: "barg",
+          name: "برگ",
+          price: "۱۸۰٬۰۰۰",
+          desc: "",
+          image: "assets/barg.jpg",
+        },
+
+        {
+          category: "barg",
+          name: "دوسیب برگ",
+          price: "۱۸۰٬۰۰۰",
+          desc: "",
+          image: "assets/do-seeb-barg.jpg",
+        },
+
+        {
+          category: "barg",
+          name: "آلبالو برگ",
+          price: "۱۸۰٬۰۰۰",
+          desc: "",
+          image: "assets/albalo-barg.jpg",
+        },
+
+        /* ARABIC HOOKAH */
+
+        {
+          category: "arabic",
+          name: "عربی پرتقال خامه",
+          price: "۴۰۰٬۰۰۰",
+          desc: "",
+          image: "assets/arabic-porteghal-khameh.jpg",
+        },
+
+        {
+          category: "arabic",
+          name: "عربی سیب یخ",
+          price: "۴۰۰٬۰۰۰",
+          desc: "",
+          image: "assets/arabic-seeb-yakh.jpg",
+        },
+
+        {
+          category: "arabic",
+          name: "عربی دوسیب",
+          price: "۴۰۰٬۰۰۰",
+
+          tobaccoOptions: [
+            { name: "فقط نخل", price: "۴۰۰٬۰۰۰" },
+            { name: "فقط فاخر", price: "۴۰۰٬۰۰۰" },
+          ],
+
+          desc: "",
+          image: "assets/arabic-do-seeb.jpg",
+        },
+
+        {
+          category: "arabic",
+          name: "عربی لیمو یخ",
+          price: "۴۰۰٬۰۰۰",
+          desc: "",
+          image: "assets/arabic-limo-yakh.jpg",
+        },
+
+        {
+          category: "arabic",
+          name: "عربی دوسیب آلبالو",
+          price: "۴۰۰٬۰۰۰",
+          desc: "",
+          image: "assets/arabic-do-seeb-albalo.jpg",
+        },
+
+        /* BREAKFAST */
+
+        {
+          category: "breakfast",
+          name: "املت",
+
+          price: "۱۵۰٬۰۰۰",
+
+          onePersonPrice: "۱۵۰٬۰۰۰",
+          twoPersonPrice: "۱۵۰٬۰۰۰",
+
+          sideDish: "لیموترش / پیاز / ترشی",
+
+          desc: "",
+          image: "assets/omlet.jpg",
+        },
+
+        {
+          category: "breakfast",
+          name: "نیمرو",
+
+          price: "۱۵۰٬۰۰۰",
+
+          onePersonPrice: "۱۵۰٬۰۰۰",
+          twoPersonPrice: "۱۵۰٬۰۰۰",
+
+          sideDish: "",
+
+          desc: "",
+          image: "assets/nimro.jpg",
+        },
+
+        {
+          category: "breakfast",
+          name: "سوسیس تخم‌مرغ",
+
+          price: "۱۵۰٬۰۰۰",
+
+          onePersonPrice: "۱۵۰٬۰۰۰",
+          twoPersonPrice: "۱۵۰٬۰۰۰",
+
+          sideDish: "",
+
+          desc: "",
+          image: "assets/sosis-tokhmemorgh.jpg",
+        },
+
+        {
+          category: "breakfast",
+          name: "سوسیس املت",
+
+          price: "۱۵۰٬۰۰۰",
+
+          onePersonPrice: "۱۵۰٬۰۰۰",
+          twoPersonPrice: "۱۵۰٬۰۰۰",
+
+          sideDish: "",
+
+          desc: "",
+          image: "assets/sosis-omlet.jpg",
+        },
+
+        /* HOT DRINKS */
+
+        {
+          category: "hot",
+          name: "????",
+          price: "۱۵۰٬۰۰۰",
+          desc: "lorem",
+          image: "assets/???.jpg",
+        },
+
+        /* COLD DRINKS */
+
+        {
+          category: "cold",
+          name: "????",
+          price: "۱۵۰٬۰۰۰",
+          desc: "lorem",
+          image: "assets/???.jpg",
+        },
+
+        /* FOOD */
+
+        {
+          category: "food",
+          name: "ژامبون",
+          price: "۱۴۰٬۰۰۰",
+          desc: "lorem",
+          image: "assets/zhambon.jpg",
+        },
+
+        {
+          category: "food",
+          name: "سالاد ماکارانی",
+          price: "۱۵۰٬۰۰۰",
+          desc: "lorem",
+          image: "assets/salad-makaroni.jpg",
+        },
+
+        {
+          category: "food",
+          name: "سیب زمینی سرخ کرده",
+          price: "۱۵۰٬۰۰۰",
+          desc: "lorem",
+          image: "assets/seeb-zamini.jpg",
+        },
+
+        /* SNACKS */
+
+        {
+          category: "tanagholat",
+          name: "چیپس",
+          price: "۱۵۰٬۰۰۰",
+          desc: "lorem",
+          image: "assets/chips.jpg",
+        },
+
+        {
+          category: "tanagholat",
+          name: "تخمه",
+          price: "۱۵۰٬۰۰۰",
+          desc: "lorem",
+          image: "assets/tokhmeh.jpg",
+        },
+
+        {
+          category: "tanagholat",
+          name: "بادام زمینی",
+          price: "۱۵۰٬۰۰۰",
+          desc: "lorem",
+          image: "assets/badam.jpg",
+        },
+
+        {
+          category: "tanagholat",
+          name: "کلوچه",
+          price: "۱۵۰٬۰۰۰",
+          desc: "lorem",
+          image: "assets/koloche.jpg",
+        },
+
+        {
+          category: "tanagholat",
+          name: "پفک هندی",
+          price: "۱۵۰٬۰۰۰",
+          desc: "lorem",
+          image: "assets/pofack.jpg",
+        },
+
+        {
+          category: "tanagholat",
+          name: "لیموناد",
+          price: "۱۵۰٬۰۰۰",
+          desc: "lorem",
+          image: "assets/limonad.jpg",
+        },
+
+        {
+          category: "tanagholat",
+          name: "انرژی زا",
+          price: "۱۵۰٬۰۰۰",
+          desc: "lorem",
+          image: "assets/energyza.jpg",
+        },
+
+        {
+          category: "tanagholat",
+          name: "نوشابه",
+          price: "۱۵۰٬۰۰۰",
+          desc: "lorem",
+          image: "assets/noshabeh.jpg",
+        },
+
+        {
+          category: "tanagholat",
+          name: "آب معدنی",
+          price: "۱۵۰٬۰۰۰",
+          desc: "lorem",
+          image: "assets/aab-madani.jpg",
+        },
+      ];
+
+      /* =========================
+                MENU SETTINGS
+        ========================= */
+
+      const sections = document.getElementById("menuSections");
+
+      const emptyState = document.getElementById("emptyState");
+
+      const searchInput = document.getElementById("searchInput");
+
+      let activeCategory = "all";
+
+      /* =========================
+                RENDER MENU
+        ========================= */
+
+      function renderMenu() {
+        const query = searchInput.value.trim().toLocaleLowerCase("fa");
+
+        sections.innerHTML = "";
+
+        let visibleCount = 0;
+
+        categories.forEach((category) => {
+          if (activeCategory !== "all" && activeCategory !== category.id) {
+            return;
+          }
+
+          const items = products.filter((product) => {
+            const searchable = (
+              product.name +
+              " " +
+              (product.desc || "") +
+              " " +
+              (product.tag || "") +
+              " " +
+              (product.sideDish || "") +
+              " " +
+              (product.tobaccoOptions || [])
+                .map((option) => option.name)
+                .join(" ")
+            ).toLocaleLowerCase("fa");
+
+            return (
+              product.category === category.id && searchable.includes(query)
+            );
+          });
+
+          if (items.length === 0) {
+            return;
+          }
+
+          visibleCount += items.length;
+
+          const section = document.createElement("section");
+
+          section.className = "menu-section";
+
+          /* SECTION HEADING */
+
+          const heading = document.createElement("div");
+
+          heading.className = "section-head";
+
+          const title = document.createElement("h2");
+
+          title.textContent = category.title;
+
+          const subtitle = document.createElement("small");
+
+          subtitle.textContent = category.subtitle;
+
+          heading.append(title, subtitle);
+
+          /* PRODUCTS GRID */
+
+          const grid = document.createElement("div");
+
+          grid.className = "products";
+
+          items.forEach((product) => {
+            const card = document.createElement("article");
+
+            card.className = "product";
+
+            /* IMAGE */
+
+            const photo = document.createElement("div");
+
+            photo.className = "product-photo";
+
+            const placeholder = document.createElement("div");
+
+            placeholder.className = "photo-placeholder";
+
+            placeholder.innerHTML = ``;
+
+            const img = document.createElement("img");
+
+            img.src = product.image;
+
+            img.alt = product.name;
+
+            img.loading = "lazy";
+
+            img.onerror = () => {
+              img.remove();
+            };
+
+            photo.append(img, placeholder);
+
+            /* PRODUCT INFO */
+
+            const info = document.createElement("div");
+
+            info.className = "product-info";
+
+            /* PRODUCT TITLE */
+
+            const titleRow = document.createElement("div");
+
+            titleRow.className = "product-title-row";
+
+            const productName = document.createElement("h3");
+
+            productName.textContent = product.name;
+
+            titleRow.append(productName);
+
+            const isHookah = ["fruit", "barg", "arabic"].includes(
+              product.category,
+            );
+
+            const isBreakfast = product.category === "breakfast";
+
+            /* NORMAL PRODUCT PRICE */
+
+            if (!isHookah && !isBreakfast) {
+              const price = document.createElement("span");
+
+              price.className = "price";
+
+              price.textContent = product.price + " تومان";
+
+              titleRow.append(price);
+            }
+
+            info.append(titleRow);
+
+            /* =========================
+                            HOOKAH DETAILS
+                    ========================= */
+
+            if (isHookah && product.tobaccoOptions?.length) {
+              const label = document.createElement("span");
+
+              label.className = "detail-label";
+
+              label.textContent = "نوع تنباکو و قیمت";
+
+              const optionList = document.createElement("div");
+
+              optionList.className = "option-list";
+
+              product.tobaccoOptions.forEach((option) => {
+                const row = document.createElement("div");
+
+                row.className = "option-row";
+
+                const optionName = document.createElement("span");
+
+                optionName.textContent = option.name;
+
+                const optionPrice = document.createElement("strong");
+
+                optionPrice.textContent = option.price + " تومان";
+
+                row.append(optionName, optionPrice);
+
+                optionList.append(row);
+              });
+
+              info.append(label, optionList);
+            } else if (isHookah) {
+              const price = document.createElement("span");
+
+              price.className = "price";
+
+              price.style.marginTop = "6px";
+
+              price.textContent = product.price + " تومان";
+
+              info.append(price);
+            }
+
+            /* =========================
+                            BREAKFAST DETAILS
+                    ========================= */
+
+            if (isBreakfast) {
+              const priceLabel = document.createElement("span");
+
+              priceLabel.className = "detail-label";
+
+              priceLabel.textContent = "قیمت";
+
+              const priceList = document.createElement("div");
+
+              priceList.className = "option-list";
+
+              const breakfastOptions = [
+                {
+                  name: "یک نفره",
+                  price: product.onePersonPrice || product.price,
+                },
+
+                {
+                  name: "دو نفره",
+                  price: product.twoPersonPrice || product.price,
+                },
+              ];
+
+              breakfastOptions.forEach((option) => {
+                const row = document.createElement("div");
+
+                row.className = "option-row";
+
+                const optionName = document.createElement("span");
+
+                optionName.textContent = option.name;
+
+                const optionPrice = document.createElement("strong");
+
+                optionPrice.textContent = option.price + " تومان";
+
+                row.append(optionName, optionPrice);
+
+                priceList.append(row);
+              });
+
+              info.append(priceLabel, priceList);
+
+              /* SIDE DISH */
+
+              if (product.sideDish) {
+                const sideLabel = document.createElement("span");
+
+                sideLabel.className = "detail-label";
+
+                sideLabel.textContent = "دورچین";
+
+                const sideDish = document.createElement("p");
+
+                sideDish.className = "side-dish";
+
+                sideDish.textContent = product.sideDish;
+
+                info.append(sideLabel, sideDish);
+              }
+            } else if (product.desc) {
+              /* =========================
+                            DESCRIPTION
+                    ========================= */
+              const descriptionLabel = document.createElement("span");
+
+              descriptionLabel.className = "detail-label";
+
+              descriptionLabel.textContent = isHookah ? "ترکیبات" : "توضیحات";
+
+              const description = document.createElement("p");
+
+              description.className = "description";
+
+              description.textContent = product.desc;
+
+              info.append(descriptionLabel, description);
+            }
+
+            /* =========================
+                            PRODUCT TAG
+                    ========================= */
+
+            if (product.tag) {
+              const badge = document.createElement("span");
+
+              badge.className = "badge";
+
+              badge.textContent = product.tag;
+
+              info.append(badge);
+            }
+
+            card.append(photo, info);
+
+            grid.append(card);
+          });
+
+          section.append(heading, grid);
+
+          sections.append(section);
+        });
+
+        emptyState.style.display = visibleCount > 0 ? "none" : "block";
+      }
+
+      /* =========================
+                CATEGORY FILTER
+        ========================= */
+
+      document.querySelectorAll(".category-btn").forEach((button) => {
+        button.addEventListener("click", () => {
+          document
+            .querySelector(".category-btn.active")
+            ?.classList.remove("active");
+
+          button.classList.add("active");
+
+          activeCategory = button.dataset.category;
+
+          renderMenu();
+        });
+      });
+
+      /* =========================
+                SEARCH
+        ========================= */
+
+      searchInput.addEventListener("input", renderMenu);
+
+      /* INITIAL RENDER */
+
+      renderMenu();
+    </script>
+
+    <script>
+      const heroImages = document.querySelectorAll(".hero-slideshow img");
+
+      let currentHeroImage = 0;
+
+      const imageDisplayTime = 5000;
+      const fadeTime = 1000;
+      const backgroundPause = 1600;
+
+      function changeHeroImage() {
+        heroImages[currentHeroImage].classList.remove("active");
+
+        setTimeout(() => {
+          currentHeroImage++;
+
+          if (currentHeroImage >= heroImages.length) {
+            currentHeroImage = 0;
+          }
+
+          heroImages[currentHeroImage].classList.add("active");
+
+          setTimeout(changeHeroImage, imageDisplayTime);
+        }, fadeTime + backgroundPause);
+      }
+
+      setTimeout(changeHeroImage, imageDisplayTime);
+    </script>
+  </body>
+</html>
